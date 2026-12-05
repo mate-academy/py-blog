@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views.generic import DetailView
 
 from .models import Post
@@ -20,6 +20,15 @@ class PostDetailView(DetailView):
             request.POST,
             user=request.user,
         )
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = self.object
+            comment.user = request.user
+            comment.save()
+            redirect("blog:post_detail", pk=self.object.pk)
+        else:
+            context = {"form": form}
+            return self.render_to_response(context)
 
 
 def index(request):
