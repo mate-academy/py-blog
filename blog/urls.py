@@ -5,5 +5,5 @@ from .views import index
 app_name = "blog"
 
 urlpatterns = [
-    path("", views.index, name="index"),
+    path("", index, name="index"),
 ]
