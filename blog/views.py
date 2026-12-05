@@ -30,10 +30,7 @@ class PostDetailView(DetailView):
             comment.save()
             return redirect("blog:post-detail", pk=self.object.pk)
         else:
-            context = {
-                "form": form,
-                "context": self.get_context_data(**kwargs),
-            }
+            context = self.get_context_data(form=form)
             return self.render_to_response(context)
 
 
