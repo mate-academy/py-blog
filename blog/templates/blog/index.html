@@ -1,0 +1,26 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<main class="container">
+  <h1>Blog posts</h1>
+  {% for post in post_list %}
+    <article class="post">
+      <h2>
+        <a href="{% url 'blog:post-detail' post.pk %}">{{ post.title }}</a>
+      </h2>
+      <p>{{ post.content }}</p>
+      <small>
+        {{ post.owner }} · {{ post.created_time }} ·
+        {{ post.commentaries.count }} comments
+      </small>
+    </article>
+  {% empty %}
+    <p>No posts yet.</p>
+  {% endfor %}
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</main>
