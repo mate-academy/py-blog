@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    <article class="post-card">
+        <h1>{{ post.title }}</h1>
+        <div class="post-meta">
+            {{ post.owner.username }} at {{ post.created_time }}
+        </div>
+        <p>{{ post.content }}</p>
+    </article>
+
+    <section class="comments-section">
+        <h2>
+            {{ commentaries|length }}
+            {% if commentaries|length == 1 %}
+                comment
+            {% else %}
+                comments
+            {% endif %}
+        </h2>
+
+        {% for comment in commentaries %}
+            <div class="comment-card">
+                <div class="comment-meta">
+                    <strong>{{ comment.user.username }}</strong> {{ comment.created_time }}
+                </div>
+                <p>{{ comment.content }}</p>
+            </div>
+        {% empty %}
+            <p>There are no comments yet.</p>
+        {% endfor %}
+
+        <div class="comment-form-block">
+            <h3>Add a new comment</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Add comment</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}
