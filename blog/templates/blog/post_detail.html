@@ -17,4 +17,10 @@
       <p>No comments yet.</p>
     {% endfor %}
   </section>
+  {% load crispy_forms_tags %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit">Add comment</button>
+  </form>
 </main>
