@@ -14,6 +14,13 @@ class PostDetailView(DetailView):
         context["form"] = CommentaryForm(user=self.request.user)
         return context
 
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        form = CommentaryForm(
+            request.POST,
+            user=request.user,
+        )
+
 
 def index(request):
     posts = Post.objects.order_by("-created_time")
