@@ -7,14 +7,20 @@ class User(AbstractUser):
 
 
 class Post(models.Model):
-    owner = models.ForeignKey(User, related_name='posts', on_delete=models.CASCADE)
+    owner = models.ForeignKey(
+        User, related_name="posts", on_delete=models.CASCADE
+    )
     title = models.CharField(max_length=255)
     content = models.TextField()
     created_time = models.DateTimeField(auto_now_add=True)
 
 
 class Commentary(models.Model):
-    user = models.ForeignKey(User, related_name='commentaries', on_delete=models.CASCADE)
-    post = models.ForeignKey(Post, related_name='commentaries', on_delete=models.CASCADE)
+    user = models.ForeignKey(
+        User, related_name="commentaries", on_delete=models.CASCADE
+    )
+    post = models.ForeignKey(
+        Post, related_name="commentaries", on_delete=models.CASCADE
+    )
     content = models.TextField()
     created_time = models.DateTimeField(auto_now_add=True)
