@@ -1,0 +1,20 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<main class="container">
+  <article class="post">
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+    <small>{{ post.owner }} · {{ post.created_time }}</small>
+  </article>
+  <section>
+    <h2>Comments</h2>
+    {% for comment in post.commentaries.all %}
+      <article class="post">
+        <p>{{ comment.content }}</p>
+        <small>{{ comment.user }} · {{ comment.created_time }}</small>
+      </article>
+    {% empty %}
+      <p>No comments yet.</p>
+    {% endfor %}
+  </section>
+</main>
