@@ -1,6 +1,8 @@
 from django.shortcuts import render
-from .models import Post
 from django.views.generic import DetailView
+
+from .models import Post
+from .forms import CommentaryForm
 
 
 class PostDetailView(DetailView):
