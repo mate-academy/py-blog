@@ -14,10 +14,7 @@ class PostDetailView(DetailView):
         form = kwargs.get("form")
         if form is None:
             form = CommentaryForm(user=self.request.user)
-            context["form"] = form
-        else:
-            context = self.get_context_data(form=form)
-            return self.render_to_response(context)
+        context["form"] = form
         return context
 
     def post(self, request, *args, **kwargs):
