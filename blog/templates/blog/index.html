@@ -5,7 +5,6 @@
   {% for post in post_list %}
     <article class="post">
       <h2>
-        {# Пізніше заміни # на URL детальної сторінки #}
         <a href="{% url 'blog:post-detail' post.pk %}">{{ post.title }}</a>
       </h2>
       <p>{{ post.content }}</p>
@@ -17,4 +16,11 @@
   {% empty %}
     <p>No posts yet.</p>
   {% endfor %}
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
 </main>

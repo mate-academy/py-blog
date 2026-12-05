@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import index, PostDetailView, PostListView
+from .views import PostDetailView, PostListView
 
 app_name = "blog"
 
