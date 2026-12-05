@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.views.generic import DetailView
+from django.views.generic import DetailView, ListView
 
 from .models import Post
 from .forms import CommentaryForm
@@ -34,6 +34,13 @@ class PostDetailView(DetailView):
             return self.render_to_response(context)
 
 
+class PostListView(ListView):
+    model = Post
+    template_name = "blog/index.html"
+    ordering = ["-created_time"]
+    paginate_by = 5
+
+
 def index(request):
     posts = Post.objects.order_by("-created_time")
-    return render(request, "blog/index.html", {"posts": posts})
+    return render(request, "blog/index.html", {"post_list": posts})
