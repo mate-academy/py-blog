@@ -20,7 +20,9 @@ class CommentaryForm(forms.ModelForm):
     def clean(self) -> dict[str, Any]:
         cleaned_data = super().clean()
         if self.user is None or not self.user.is_authenticated:
-            raise ValidationError("Only authenticated users can leave comments.")
+            raise ValidationError(
+                "Only authenticated users can leave comments."
+            )
         return cleaned_data
 
     class Meta:
