@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Blog{% endblock %}
+
+{% block content %}
+    <h1>All Posts</h1>
+
+    {% for post in page_obj %}
+        <article class="post-card">
+            <h2>
+                <a href="{% url 'blog:post-detail' pk=post.pk %}">{{ post.title }}</a>
+            </h2>
+            <div class="post-meta">
+                Author: {{ post.owner.username }} | Date: {{ post.created_time }} | Comments: {{ post.comments_count }}
+            </div>
+            <p>{{ post.content }}</p>
+        </article>
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}
