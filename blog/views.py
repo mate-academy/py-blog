@@ -1,4 +1,3 @@
-from typing import Any, Dict
 from django.views import generic
 from django.db.models import Count
 
@@ -25,3 +24,12 @@ class IndexView(generic.ListView):
         session["num_visits"] = session.get("num_visits", 0) + 1
         context["num_visits"] = session["num_visits"]
         return context
+
+
+class PostDetailView(generic.DetailView):
+    model = Post
+    queryset = (
+        Post.objects
+        .select_related("owner")
+        .prefetch_related("commentaries__user")
+    )

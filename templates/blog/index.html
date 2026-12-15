@@ -42,7 +42,7 @@
 
           <p class="card-text">{{ post.content|truncatewords:25 }}</p>
 
-          <a href="#" class="btn btn-outline-primary mt-auto"> Read More </a>
+          <a href="{{ post.get_absolute_url }}" class="btn btn-outline-primary mt-auto"> Read More </a>
         </div>
 
         <div class="card-footer bg-white">
