@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'blog:index' %}">Blog</a>
+
+    {% if user.is_authenticated %}
+
+     <div class="row align-items-center">
+      <span class="mr-2">User: {{ user.username}}</span>
+      <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-primary">Logout</button>
+      </form>
+     </div>
+
+    {% else %}
+
+      <a href="#" class="btn btn-primary">Login</a>
+
+    {% endif %}
+
+  </div>
+</nav>
