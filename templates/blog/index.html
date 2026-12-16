@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog</title>
+</head>
+<body>
+    <h1>Блог</h1>
+    {% for post in page_obj %}
+        <article>
+            <h2><a href="{% url 'blog:post-detail' post.pk %}">{{ post.title }}</a></h2>
+            <p>{{ post.content }}</p>
+        </article>
+    {% endfor %}
+</body>
+</html>
