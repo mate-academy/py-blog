@@ -27,7 +27,7 @@ class PostDetailView(DetailView):
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
-        form = CommentaryForm(request.POST)
+        form = CommentaryForm(request.POST, user=request.user)
 
         if not request.user.is_authenticated:
             form.add_error(None, "You must login to leave comment.")
