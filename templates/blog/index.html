@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for post in page_obj %}
+        <article>
+            <h2><a href="{% url 'blog:post-detail' post.pk %}">{{ post.title }}</a></h2>
+            <p>{{ post.content }}</p>
+            <p>
+                Author: {{ post.owner.username }} |
+                Created: {{ post.created_time }} |
+                Comments: {{ post.num_comments }}
+            </p>
+        </article>
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+        <nav>
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}
