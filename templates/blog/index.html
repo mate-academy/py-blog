@@ -1,11 +1,14 @@
-{% for post in page_obj %}
+{% extends "base.html" %}
+
+{% block content %}
+    {% for post in page_obj %}
         <article>
             <h2><a href="{% url 'blog:post-detail' post.pk %}">{{ post.title }}</a></h2>
             <p>{{ post.content }}</p>
             <p>
                 Author: {{ post.owner.username }} |
                 Created: {{ post.created_time }} |
-                Comments: {{ post.commentary.count }}
+                Comments: {{ post.num_comments }}
             </p>
         </article>
     {% endfor %}
@@ -21,3 +24,4 @@
             {% endif %}
         </nav>
     {% endif %}
+{% endblock %}
