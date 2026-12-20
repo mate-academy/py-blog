@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} | Blog{% endblock %}
 {% block content %}
+{% load crispy_forms_tags  %}
 
 <div class="container py-4">
   <!-- Back button -->
@@ -34,38 +35,76 @@
   </article>
 
   <!-- Comments section -->
-  <section class="card shadow-sm">
+  
+<!-- Comments section -->
+<section class="card shadow-sm mt-4">
+
     <div class="card-header bg-white">
-      <h4 class="font-weight-bold mb-0">
-        Comments ({{ post.commentaries.count }})
-      </h4>
+        <h4 class="font-weight-bold mb-0">
+            Comments ({{ post.commentaries.count }})
+        </h4>
     </div>
 
     <div class="card-body">
-      {% for commentary in post.commentaries.all %}
 
-      <div class="border-bottom pb-3 mb-3">
-        <div class="d-flex justify-content-between">
-          <strong>
-            {% if commentary.user %} {{ commentary.user.username }} {% else %}
-            Deleted user {% endif %}
-          </strong>
+        <!-- List of comments -->
+        {% for commentary in post.commentaries.all %}
 
-          <small class="text-muted">
-            {{ commentary.created_time|date:"M d, Y H:i" }}
-          </small>
-        </div>
+            <div class="border-bottom pb-3 mb-3">
 
-        <p class="mb-0 mt-2">{{ commentary.content|linebreaks }}</p>
-      </div>
+                <div class="d-flex justify-content-between">
 
-      {% empty %}
+                    <strong>
+                        {% if commentary.user %}
+                            {{ commentary.user.username }}
+                        {% else %}
+                            Deleted user
+                        {% endif %}
+                    </strong>
 
-      <p class="text-muted mb-0">No comments yet. Be the first to comment!</p>
+                    <small class="text-muted">
+                        {{ commentary.created_time|date:"M d, Y H:i" }}
+                    </small>
 
-      {% endfor %}
+                </div>
+
+                <p class="mt-2 mb-0">
+                    {{ commentary.content|linebreaks }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p class="text-muted">
+                No comments yet. Be the first to comment!
+            </p>
+
+        {% endfor %}
+
+        <hr>
+
+        <!-- Create comment form -->
+        <h5 class="font-weight-bold mb-3">
+            Leave a comment
+        </h5>
+
+        <form method="post" novalidate>
+
+            {% csrf_token %}
+
+           {{ form | crispy }}
+
+            <button type="submit" class="btn btn-primary">
+                Submit Comment
+            </button>
+
+        </form>
+
     </div>
-  </section>
+
+</section>
+
 </div>
 
 {% endblock %}

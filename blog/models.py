@@ -21,10 +21,9 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
-    
+
     def get_absolute_url(self):
         return reverse("blog:post-detail", kwargs={"pk": self.pk})
-    
 
 
 class Commentary(models.Model):
@@ -32,13 +31,10 @@ class Commentary(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
-        related_name="commentaries"
+        related_name="commentaries",
     )
     post = models.ForeignKey(
-        Post,
-        on_delete=models.SET_NULL,
-        null=True,
-        related_name="commentaries"
+        Post, on_delete=models.SET_NULL, null=True, related_name="commentaries"
     )
     content = models.TextField()
     created_time = models.DateTimeField(auto_now_add=True)
