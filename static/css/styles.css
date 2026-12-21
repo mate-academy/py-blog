@@ -1,0 +1,38 @@
+/* Blog homepage */
+
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card-img-top {
+    height: 190px;
+    object-fit: cover;
+}
+
+.jumbotron {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+}
+
+.list-group-item {
+    font-size: 14px;
+}
+
+@media (max-width: 576px) {
+    .jumbotron h1 {
+        font-size: 2rem;
+    }
+}
+
