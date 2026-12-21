@@ -16,7 +16,8 @@ def index(request: HttpRequest) -> HttpResponse:
         .annotate(comments_count=Count("commentaries"))
         .order_by("-created_time")
     )
-    request.session["num_visits"] = request.session.get("num_visits", 0) + 1
+    num_visits = request.session.get("num_visits", 0) + 1
+    request.session["num_visits"] = num_visits
 
     paginator = Paginator(post_list, 5)
     page_number = request.GET.get("page")
@@ -25,7 +26,7 @@ def index(request: HttpRequest) -> HttpResponse:
     context = {
         "post_list": page_obj,
         "page_obj": page_obj,
-        "num_visits": request.session["num_visits"]
+        "num_visits": num_visits
     }
     return render(request, "blog/index.html", context=context)
 
