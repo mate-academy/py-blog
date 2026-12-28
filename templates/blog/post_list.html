@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Latest posts</h1>
+  {% for post in post_list %}
+    <article>
+      <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+      {% include "blog/byline.html" %}
+      {{ post.content|linebreaks }}
+      <a href="{{ post.get_absolute_url }}#comments">
+        {{ post.comment_count }} comment{{ post.comment_count|pluralize }} →
+      </a>
+    </article>
+  {% empty %}
+    <p>No posts yet.</p>
+  {% endfor %}
+  {% if is_paginated %}
+    <nav aria-label="Pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">← Newer</a>
+      {% endif %}
+      Page {{ page_obj.number }} of {{ paginator.num_pages }}
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Older →</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}
