@@ -15,8 +15,10 @@ class CommentTests(TestCase):
 
     def test_guest_form_is_invalid(self):
         response = self.client.post(self.url, {"content": "Hello"})
-        self.assertFormError(
-            response.context["form"], None, "Sign in to leave a comment."
+        form = response.context["form"]
+        self.assertFalse(form.is_valid())
+        self.assertEqual(
+            list(form.non_field_errors()), ["Sign in to leave a comment."]
         )
         self.assertFalse(Commentary.objects.exists())
 
