@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <a href="{% url 'blog:index' %}">← All posts</a>
+  <article>
+    <h1>{{ post.title }}</h1>
+    {% include "blog/byline.html" %}
+    {{ post.content|linebreaks }}
+  </article>
+  <section id="comments">
+    <h2>Comments ({{ post.comments.count }})</h2>
+    {% for comment in post.comments.all %}
+      <div class="comment">
+        <strong>{{ comment.user.username }}</strong>
+        <time>{{ comment.created_time|date:"M j, Y · H:i" }} UTC</time>
+        {{ comment.content|linebreaks }}
+      </div>
+    {% empty %}
+      <p>Be the first to comment.</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button>Post comment</button>
+      </form>
+    {% else %}
+      <p><a href="{% url 'login' %}?next={{ post.get_absolute_url }}">Sign in</a> to leave a comment.</p>
+    {% endif %}
+  </section>
+{% endblock %}

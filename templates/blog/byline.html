@@ -1,0 +1,4 @@
+<p class="meta">
+  {{ post.owner.get_full_name|default:post.owner.username }} ·
+  <time datetime="{{ post.created_time|date:'c' }}">{{ post.created_time|date:"M j, Y · H:i" }} UTC</time>
+</p>
